@@ -11,12 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('libros', function (Blueprint $table) {
+        Schema::create('categorias', function (Blueprint $table) {
             $table->id();
-            $table->string('nombre', 500);
-            $table->decimal('precio', 8, 2);
-            $table->integer('cantidad');
-            $table->boolean('disponible')->default(true);
+            $table->string('nombre', length: 50);
+            $table->string('descripcion', length: 200);
             $table->timestamps();
         });
     }
@@ -26,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('libros');
+        Schema::dropIfExists('categorias');
     }
 };
